@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocietyCare | Community Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <a href="#" class="brand">
+            <span class="brand-icon">⌂</span>
+            <span>Society<span class="brand-light">Care</span></span>
+        </a>
+
+        <div class="side-label">MENU</div>
+        <nav>
+            <a class="nav-item active" href="#dashboard" data-view="dashboard">▦ <span>Dashboard</span></a>
+            <a class="nav-item" href="#complaints" data-view="complaints">▤ <span>All Complaints</span></a>
+            <a class="nav-item" href="#report" id="reportNav">＋ <span>Report a Problem</span></a>
+            <a class="nav-item" href="#secretaryPanel" data-view="secretaryPanel">⚙ <span>Secretary / Committee</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-box">
+                <div class="help-icon">✦</div>
+                <strong>Need assistance?</strong>
+                <p>Help make your society a better place to live.</p>
+                <a href="#report" id="helpReport">Report an issue →</a>
+            </div>
+            <div class="profile">
+                <div class="avatar">AM</div>
+                <div>
+                    <strong>Aarav Mehta</strong>
+                    <small>Resident · Demo Account</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Society Management / <strong id="pageBreadcrumb">Dashboard</strong></div>
+                <h1 id="pageTitle">Community Dashboard</h1>
+                <p class="subtitle" id="pageSubtitle">Track problems and make your society better.</p>
+            </div>
+            <button class="primary-btn" id="openReport">＋ Report a Problem</button>
+        </header>
+
+        <section id="dashboard">
+            <section class="welcome-banner">
+                <div class="banner-copy">
+                    <span class="eyebrow">YOUR COMMUNITY, YOUR VOICE</span>
+                    <h2>A better society starts<br>with <span>you.</span></h2>
+                    <p>Report problems, support your neighbours, and help your committee take action.</p>
+                    <button class="banner-btn" id="bannerReport">Report an issue →</button>
+                </div>
+                <div class="banner-art" aria-hidden="true">
+                    <div class="sun"></div>
+                    <div class="building building-one"><i></i><i></i><i></i><i></i></div>
+                    <div class="building building-two"><i></i><i></i><i></i><i></i></div>
+                    <div class="building building-three"><i></i><i></i><i></i><i></i></div>
+                    <div class="ground"></div>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-top"><span>Total Complaints</span><span class="stat-icon purple">▤</span></div>
+                    <div class="stat-number" id="totalCount">0</div>
+                    <div class="stat-note">All reported community issues</div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Pending</span><span class="stat-icon orange">◷</span></div>
+                    <div class="stat-number" id="pendingCount">0</div>
+                    <div class="stat-note">Waiting for action</div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>In Progress</span><span class="stat-icon blue">↻</span></div>
+                    <div class="stat-number" id="progressCount">0</div>
+                    <div class="stat-note">Currently being addressed</div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Resolved</span><span class="stat-icon green">✓</span></div>
+                    <div class="stat-number" id="resolvedCount">0</div>
+                    <div class="stat-note">Problems successfully solved</div>
+                </article>
+            </section>
+        </section>
+
+        <section class="content-section" id="complaints">
+            <div class="section-heading">
+                <div>
+                    <h2>Community Issues</h2>
+                    <p>See what residents are reporting.</p>
+                </div>
+                <span class="live-label"><span></span> Demo data</span>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="searchInput" placeholder="Search problems...">
+                </div>
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="All">All categories</option>
+                    <option>Water Supply</option>
+                    <option>Electricity</option>
+                    <option>Cleanliness</option>
+                    <option>Lift</option>
+                    <option>Security</option>
+                    <option>Parking</option>
+                    <option>Other</option>
+                </select>
+                <select id="statusFilter" aria-label="Filter by status">
+                    <option value="All">All statuses</option>
+                    <option>Pending</option>
+                    <option>In Progress</option>
+                    <option>Resolved</option>
+                </select>
+            </div>
+
+            <div class="complaint-list" id="complaintList"></div>
+            <div class="empty-state hidden" id="emptyState">
+                <div>⌕</div>
+                <h3>No complaints found</h3>
+                <p>Try changing your search or filters.</p>
+            </div>
+        </section>
+
+        <section class="secretary-panel hidden" id="secretaryPanel">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">COMMITTEE MANAGEMENT</span>
+                    <h2>Secretary Dashboard</h2>
+                    <p>Review reported issues and update their progress.</p>
+                </div>
+                <span class="live-label"><span></span> Demo mode</span>
+            </div>
+
+            <div class="secretary-notice">
+                <strong>Committee workspace</strong>
+                <p>Review each complaint, check its location and update its current status. Changes will also appear on the resident dashboard.</p>
+            </div>
+
+            <div class="secretary-stats">
+                <div class="secretary-stat"><span>Total issues</span><strong id="secretaryTotal">0</strong></div>
+                <div class="secretary-stat"><span>Needs attention</span><strong id="secretaryPending">0</strong></div>
+                <div class="secretary-stat"><span>Resolved</span><strong id="secretaryResolved">0</strong></div>
+            </div>
+
+            <div class="secretary-toolbar">
+                <h3>Manage Complaints</h3>
+                <input type="search" id="secretarySearch" placeholder="Search complaints...">
+            </div>
+
+            <div id="secretaryList" class="secretary-list"></div>
+            <div class="empty-state hidden" id="secretaryEmpty">
+                <h3>No complaints found</h3>
+                <p>Try another search.</p>
+            </div>
+            <p class="demo-warning">Demo only: this view has no real secretary login or access control.</p>
+        </section>
+
+        <footer>© 2026 SocietyCare · Community made better, together.</footer>
+    </main>
+</div>
+
+<div class="modal-overlay hidden" id="reportModal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <span class="eyebrow">COMMUNITY FEEDBACK</span>
+                <h2>Report a Problem</h2>
+                <p>Give your society committee the details they need.</p>
+            </div>
+            <button class="close-btn" id="closeModal" aria-label="Close">×</button>
+        </div>
+
+        <form id="reportForm">
+            <label for="issueTitle">Problem title</label>
+            <input id="issueTitle" name="title" required maxlength="90" placeholder="e.g. Water leakage near Block A">
+
+            <label for="issueCategory">Category</label>
+            <select id="issueCategory" name="category" required>
+                <option value="">Select a category</option>
+                <option>Water Supply</option>
+                <option>Electricity</option>
+                <option>Cleanliness</option>
+                <option>Lift</option>
+                <option>Security</option>
+                <option>Parking</option>
+                <option>Other</option>
+            </select>
+
+            <label for="issueLocation">Location</label>
+            <input id="issueLocation" name="location" required maxlength="100" placeholder="e.g. Block B, third floor">
+
+            <label for="issueDescription">Description</label>
+            <textarea id="issueDescription" name="description" rows="4" required maxlength="600" placeholder="Explain what happened..."></textarea>
+
+            <label for="reporterName">Display name</label>
+            <input id="reporterName" name="reporter" maxlength="50" placeholder="Anonymous Resident">
+
+            <div class="form-note">Demo mode: this report is saved in your current browser only.</div>
+            <div class="form-actions">
+                <button type="button" class="secondary-btn" id="cancelModal">Cancel</button>
+                <button type="submit" class="primary-btn">Submit Report →</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
